@@ -1,11 +1,12 @@
 import Link from "next/link";
 
+import { CLAIM_COMPETITORS, CLAIM_MEASUREMENTS } from "@/lib/product-offer";
+
 const steps = [
-  { n: 1, title: "Marke, Wettbewerber & Ziele eingeben" },
+  { n: 1, title: "Website, Vorname und E-Mail eingeben" },
   {
     n: 2,
-    title:
-      "MentionBee prüft 3 bis 6 kaufnahe Fragen in ChatGPT, Claude, Gemini und Perplexity und vergleicht bis zu 3 Wettbewerber",
+    title: `${CLAIM_MEASUREMENTS} ${CLAIM_COMPETITORS}.`,
   },
   { n: 3, title: "Du erhältst einen priorisierten Maßnahmenplan per E-Mail" },
   { n: 4, title: "Optional: Umsetzungs-Support buchen" },

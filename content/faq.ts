@@ -1,3 +1,12 @@
+import {
+  CLAIM_COMPETITORS,
+  CLAIM_COVERAGE,
+  CLAIM_MEASUREMENTS,
+  CLAIM_MEASURES,
+  CLAIM_METHOD,
+  CLAIM_PRICE_LINE,
+} from "@/lib/product-offer";
+
 export type FaqEntry = {
   id: string;
   question: string;
@@ -55,6 +64,6 @@ export const faqEntries: FaqEntry[] = [
     id: "umfang-analyse",
     question: "Wie umfangreich ist die Analyse?",
     answer:
-          "Das MentionBee KI-Sichtbarkeits-Audit mit konkretem Massnahmenplan prüft 3 bis 6 kaufnahe Fragen in ChatGPT, Claude, Gemini und Perplexity, vergleicht bis zu 3 Wettbewerber und priorisiert 10 Verbesserungen. Den Online-Report erhältst du innerhalb von 24 Stunden.",
+          `${CLAIM_METHOD} ${CLAIM_MEASUREMENTS} ${CLAIM_COMPETITORS}. ${CLAIM_MEASURES} ${CLAIM_PRICE_LINE}. ${CLAIM_COVERAGE}`,
   },
 ];

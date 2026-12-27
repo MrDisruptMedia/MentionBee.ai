@@ -14,12 +14,8 @@ import {
 
 const SUCCESS_REDIRECT_DELAY_MS = 3000;
 
-function buildCompleteRedirectUrl(sessionId: string, websiteUrl: string, email: string): string {
-  const params = new URLSearchParams();
-  params.set("session_id", sessionId);
-  if (websiteUrl) params.set("website_url", websiteUrl);
-  if (email) params.set("email", email);
-  return `/order/complete?${params.toString()}`;
+function buildAuditRedirectUrl(sessionId: string): string {
+  return `https://app.mentionbee.ai/audit?session_id=${encodeURIComponent(sessionId)}`;
 }
 
 async function resolvePurchasePricing(): Promise<{ value: number; currency: string }> {
@@ -43,11 +39,9 @@ async function resolvePurchasePricing(): Promise<{ value: number; currency: stri
 function OrderSuccessContent() {
   const searchParams = useSearchParams();
   const sessionId = searchParams.get("session_id") ?? "";
-  const websiteUrl = searchParams.get("website_url") ?? "";
-  const email = searchParams.get("email") ?? "";
   const purchaseFlowStarted = useRef(false);
 
-  const targetUrl = sessionId ? buildCompleteRedirectUrl(sessionId, websiteUrl, email) : "";
+  const targetUrl = sessionId ? buildAuditRedirectUrl(sessionId) : "";
 
   useEffect(() => {
     if (!sessionId || purchaseFlowStarted.current) return;
@@ -93,7 +87,7 @@ function OrderSuccessContent() {
         Vielen Dank für deine Bestellung. Wir richten deinen Report jetzt ein.
       </p>
       <p className="mt-3 text-sm leading-relaxed text-mention-gray">
-        Du wirst in wenigen Sekunden weitergeleitet um noch ein paar Details anzugeben...
+        Du wirst in wenigen Sekunden zum Audit weitergeleitet.
       </p>
       {targetUrl ? (
         <p className="mt-10 text-sm text-mention-gray">

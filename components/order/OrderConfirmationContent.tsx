@@ -12,7 +12,7 @@ const ANALYSIS_ITEMS = [
   "Schema-Markup & E-E-A-T Signale",
   "UX & Conversion-Optimierung",
   "Market Signal Score (Bewertungen, Presse, Social)",
-  "10 priorisierte Massnahmen mit fertigen Umsetzungsanleitungen",
+  "5–10 konkrete Massnahmen, nach Priorität geordnet",
 ] as const;
 
 export function OrderConfirmationContent() {
@@ -28,8 +28,8 @@ export function OrderConfirmationContent() {
       </h1>
 
       <p className="mt-4 text-lg leading-relaxed text-mention-gray">
-        Wir analysieren jetzt deine Website in 6 Messbereichen. Du erhältst den fertigen
-        individuellen Online-Report per E-Mail-Link – innerhalb von 24 Stunden.
+        Die Messung beginnt mit dem Audit-Start. Das Ergebnis liegt in der Regel innerhalb von
+        24 Stunden nach Audit-Start vor.
       </p>
 
       <div className="mt-8 rounded-xl border border-zinc-200/90 bg-white px-6 py-5 text-left shadow-sm">

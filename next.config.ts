@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-const BACKEND_APP = "https://ai-visibility-report-tau.vercel.app";
+import { BACKEND_APP } from "./lib/backend-app";
 
 const nextConfig: NextConfig = {
   async redirects() {

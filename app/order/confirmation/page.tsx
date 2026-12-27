@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { redirect } from "next/navigation";
 
 import { OrderConfirmationContent } from "@/components/order/OrderConfirmationContent";
 
@@ -12,7 +13,17 @@ export const metadata: Metadata = {
   alternates: { canonical: canonicalUrl("/order/confirmation") },
 };
 
-export default function OrderConfirmationPage() {
+export default async function OrderConfirmationPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ session_id?: string }>;
+}) {
+  const params = await searchParams;
+  const sessionId = params.session_id?.trim() ?? "";
+  if (sessionId) {
+    redirect(`https://app.mentionbee.ai/audit?session_id=${encodeURIComponent(sessionId)}`);
+  }
+
   return (
     <Suspense
       fallback={

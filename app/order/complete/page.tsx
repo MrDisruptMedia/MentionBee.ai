@@ -1,32 +1,42 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
-
-import { OrderCompleteForm } from "@/components/order/OrderCompleteForm";
+import Link from "next/link";
+import { redirect } from "next/navigation";
 
 import { canonicalUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Report einrichten | MentionBee",
-  description: "Ergänze die Angaben für deinen MentionBee AI Visibility Report.",
+  description: "Der bisherige Nachkaufweg legt keinen weiteren Report an.",
   robots: { index: false, follow: false },
   alternates: { canonical: canonicalUrl("/order/complete") },
 };
 
-export default function OrderCompletePage() {
+export default async function OrderCompletePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ session_id?: string }>;
+}) {
+  const params = await searchParams;
+  const sessionId = params.session_id?.trim() ?? "";
+  if (sessionId) {
+    redirect(`https://app.mentionbee.ai/audit?session_id=${encodeURIComponent(sessionId)}`);
+  }
+
   return (
-    <Suspense
-      fallback={
-        <div className="mx-auto flex min-h-[50vh] max-w-2xl items-center justify-center px-4 pt-24">
-          <div
-            className="h-10 w-10 animate-spin rounded-full border-4 border-zinc-200 border-t-primary"
-            aria-label="Wird geladen"
-          />
-        </div>
-      }
-    >
-      <div className="mx-auto max-w-5xl px-4 pt-24 pb-16">
-        <OrderCompleteForm />
-      </div>
-    </Suspense>
+    <div className="mx-auto max-w-lg px-4 pt-24 pb-16 text-center">
+      <h1 className="font-heading text-3xl font-bold tracking-tight text-mention-dark">
+        Bestellung auf der Report-Seite
+      </h1>
+      <p className="mt-4 text-base leading-relaxed text-mention-gray">
+        Diese Adresse legt keinen Report mehr an. Eine bezahlte Session öffnest du über den Link in
+        deiner E-Mail oder unter dem Audit.
+      </p>
+      <Link
+        href="/report"
+        className="mt-8 inline-flex items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-semibold text-mention-dark"
+      >
+        Zur Bestellseite
+      </Link>
+    </div>
   );
 }

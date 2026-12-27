@@ -1,3 +1,12 @@
+import {
+  CLAIM_COMPETITORS,
+  CLAIM_COVERAGE,
+  CLAIM_MEASUREMENTS,
+  CLAIM_MEASURES,
+  CLAIM_METHOD,
+  CLAIM_PRICE_LINE,
+} from "@/lib/product-offer";
+
 export type FaqFullPageItem = {
   id: string;
   question: string;
@@ -118,7 +127,7 @@ export const faqFullPageSections: FaqFullPageSection[] = [
         id: "umfang-analyse",
         question: "Wie umfangreich ist die Analyse?",
         answerText:
-          "Das MentionBee KI-Sichtbarkeits-Audit mit konkretem Massnahmenplan prüft 3 bis 6 kaufnahe Fragen in ChatGPT, Claude, Gemini und Perplexity, vergleicht bis zu 3 Wettbewerber und priorisiert 10 Verbesserungen. Den Online-Report erhältst du innerhalb von 24 Stunden.",
+          `${CLAIM_METHOD} ${CLAIM_MEASUREMENTS} ${CLAIM_COMPETITORS}. ${CLAIM_MEASURES} ${CLAIM_PRICE_LINE}. ${CLAIM_COVERAGE}`,
       },
       {
         id: "gratis-report-inhalt",
@@ -130,25 +139,25 @@ export const faqFullPageSections: FaqFullPageSection[] = [
         id: "deep-dive-inhalt",
         question: "Was ist im MentionBee-Report enthalten?",
         answerText:
-          "Im MentionBee KI-Sichtbarkeits-Audit mit konkretem Massnahmenplan siehst du, wo dein Unternehmen in ChatGPT, Claude, Gemini und Perplexity auftaucht, welche von bis zu 3 Wettbewerbern stattdessen genannt werden und welche 10 Verbesserungen zuerst sinnvoll sind. Den Online-Report erhältst du innerhalb von 24 Stunden per E-Mail-Link.",
+          `${CLAIM_METHOD} ${CLAIM_MEASUREMENTS} ${CLAIM_COMPETITORS}. ${CLAIM_MEASURES} ${CLAIM_PRICE_LINE}.`,
       },
       {
         id: "was-fuer-deep-dive-preis",
         question: "Was bekomme ich für {{DEEP_DIVE_PRICE}}?",
         answerText:
-          "Ein einmaliges MentionBee KI-Sichtbarkeits-Audit mit konkretem Massnahmenplan: Sichtbarkeit in ChatGPT, Claude, Gemini und Perplexity, Vergleich von bis zu 3 Wettbewerbern und 10 priorisierte Verbesserungen. Kein Abo. Den Online-Report erhältst du innerhalb von 24 Stunden.",
+          `${CLAIM_MEASUREMENTS} ${CLAIM_COMPETITORS}. ${CLAIM_MEASURES} ${CLAIM_PRICE_LINE}.`,
       },
       {
         id: "wettbewerber-angeben",
         question: "Kann ich Wettbewerber angeben?",
         answerText:
-          "Ja. Im Deep-Dive Report kannst du bis zu 3 Wettbewerber-Domains angeben. MentionBee analysiert wie diese über dieselben KI-Prompts und Audit-Dimensionen abschneiden – und zeigt dir konkret wo du zurückliegst und wo du Vorteile hast.",
+          "MentionBee vergleicht dich mit bis zu 3 Wettbewerbern, die in den KI-Antworten auftauchen.",
       },
       {
         id: "analyse-dauer",
         question: "Wie lange dauert die Analyse?",
         answerText:
-          "Der kostenlose Report wird zeitnah per E-Mail zugestellt. Den individuellen Online-Report erhältst du innerhalb von 24 Stunden per E-Mail-Link.",
+          "Der kostenlose Report wird zeitnah per E-Mail zugestellt. Das Ergebnis des Audits liegt in der Regel innerhalb von 24 Stunden nach Audit-Start vor.",
       },
     ],
   },

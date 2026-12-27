@@ -9,6 +9,14 @@ import { FUNNEL_EVENTS } from "@/lib/analytics/data-layer";
 import { auditServiceJsonLd } from "@/lib/json-ld";
 import { fetchPublicPricing } from "@/lib/public-pricing";
 import { canonicalUrl } from "@/lib/site";
+import { loadOrderPrefill, parseReportId } from "@/lib/order-prefill";
+import {
+  CLAIM_COMPETITORS,
+  CLAIM_MEASUREMENTS,
+  CLAIM_MEASURES,
+  CLAIM_METHOD,
+  CLAIM_PRICE_LINE,
+} from "@/lib/product-offer";
 
 export const metadata: Metadata = {
   title: "MentionBee KI-Sichtbarkeits-Audit",
@@ -18,13 +26,21 @@ export const metadata: Metadata = {
 };
 
 const heroBenefits = [
-  "Deine Sichtbarkeit in vier KI-Systemen",
+  CLAIM_METHOD,
   "Die Lücken deiner Website und deines Online-Auftritts",
-  "10 konkrete Massnahmen, nach Priorität geordnet",
+  CLAIM_MEASURES,
 ] as const;
 
-export default async function ReportPage() {
+export default async function ReportPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ reportId?: string; url?: string }>;
+}) {
   const pricing = await fetchPublicPricing();
+  const params = await searchParams;
+  const reportId = parseReportId(params.reportId);
+  const prefill = reportId ? await loadOrderPrefill(reportId) : null;
+  const initialWebsite = prefill?.url || (reportId ? "" : (params.url?.trim() ?? ""));
 
   return (
     <div className="mx-auto max-w-[1200px] px-4 pt-10 pb-16">
@@ -71,10 +87,14 @@ export default async function ReportPage() {
             <h2 className="font-heading text-xl font-semibold leading-tight text-mention-dark">Jetzt bestellen</h2>
             <ReportPriceBadges variant="aside" />
             <p className="mt-1 text-sm leading-snug text-mention-gray">
-              Einmalig · Kein Abo · Lieferung innerhalb von 24 Stunden
+              {CLAIM_PRICE_LINE}
             </p>
             <hr className="my-4 border-zinc-200" />
-            <PaidReportForm />
+            <PaidReportForm
+              initialFirstName={prefill?.firstName ?? ""}
+              initialEmail={prefill?.email ?? ""}
+              initialWebsite={initialWebsite}
+            />
             <p className="mt-3 text-xs leading-relaxed text-mention-gray">
               Mit dem Absenden akzeptierst du unsere{" "}
               <Link href="/agb" className="font-medium text-mention-dark underline underline-offset-2">
@@ -97,8 +117,7 @@ export default async function ReportPage() {
       </section>
 
       <p className="mt-10 text-sm leading-relaxed text-mention-gray">
-        ChatGPT, Claude, Gemini &amp; Perplexity · 3–6 kaufnahe Fragen · Vergleich mit bis zu 3
-        Wettbewerbern · Teilbarer Online-Report
+        {CLAIM_MEASUREMENTS} · {CLAIM_COMPETITORS} · Teilbarer Online-Report
       </p>
     </div>
   );

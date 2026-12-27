@@ -2,6 +2,12 @@
 
 import Link from "next/link";
 import { usePublicPricing } from "@/hooks/usePublicPricing";
+import {
+  CLAIM_COMPETITORS,
+  CLAIM_MEASUREMENTS,
+  CLAIM_MEASURES,
+  CLAIM_PRICE_LINE,
+} from "@/lib/product-offer";
 
 function CheckItem({ children }: { children: React.ReactNode }) {
   return (
@@ -20,10 +26,10 @@ function CheckItem({ children }: { children: React.ReactNode }) {
 const deepDiveItems = [
   "siehst du, bei welchen Kauf-Fragen du nicht auftauchst",
   "erkennst du, welche Wettbewerber KI stattdessen empfiehlt",
-  "vergleichen wir bis zu 3 Wettbewerber",
-  "prüfen wir 3 bis 6 kaufnahe Fragen in ChatGPT, Claude, Gemini und Perplexity",
-  "bekommst du 10 priorisierte Verbesserungen",
-  "erhältst du den Online-Report innerhalb von 24 Stunden",
+  CLAIM_COMPETITORS,
+  CLAIM_MEASUREMENTS,
+  CLAIM_MEASURES,
+  CLAIM_PRICE_LINE,
 ] as const;
 
 export function FreeVsPaid() {
@@ -74,7 +80,7 @@ export function FreeVsPaid() {
                 {loading ? "\u00a0" : sale ? `${sale} netto` : "Preis derzeit nicht verfügbar"}
               </span>
             </div>
-            <p className="mt-2 text-xs text-mention-gray">Einmalig · Kein Abo · Innerhalb von 24 Stunden</p>
+            <p className="mt-2 text-xs text-mention-gray">{CLAIM_PRICE_LINE}</p>
 
             <p className="mb-3 mt-6 text-sm italic text-mention-gray">
               Mit diesem Business Audit...

@@ -27,11 +27,19 @@ async function resolveCheckoutPricing(fallback: {
   return { value: fallback.deepDivePrice, currency: fallback.currency };
 }
 
-export function PaidReportForm() {
+export function PaidReportForm({
+  initialFirstName = "",
+  initialEmail = "",
+  initialWebsite = "",
+}: {
+  initialFirstName?: string;
+  initialEmail?: string;
+  initialWebsite?: string;
+}) {
   const { pricing, loading: pricingLoading } = usePublicPricing();
-  const [firstName, setFirstName] = useState("");
-  const [email, setEmail] = useState("");
-  const [website, setWebsite] = useState("");
+  const [firstName, setFirstName] = useState(initialFirstName);
+  const [email, setEmail] = useState(initialEmail);
+  const [website, setWebsite] = useState(initialWebsite);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
 

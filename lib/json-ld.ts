@@ -1,5 +1,6 @@
 import { SITE_ORIGIN } from "@/lib/site";
 import type { PublicPricing } from "@/lib/public-pricing";
+import { CLAIM_MEASURES, CLAIM_MEASUREMENTS, CLAIM_PRICE_LINE } from "@/lib/product-offer";
 
 export const ORGANIZATION_ID = `${SITE_ORIGIN}/#organization`;
 export const WEBSITE_ID = `${SITE_ORIGIN}/#website`;
@@ -68,7 +69,7 @@ export function auditServiceJsonLd(pricing: PublicPricing) {
     url: AUDIT_SERVICE_URL,
     provider: { "@id": ORGANIZATION_ID },
     description:
-      "MentionBee KI-Sichtbarkeits-Audit mit konkretem Massnahmenplan. Deine Analyse mit Wettbewerbsvergleich und 10 priorisierten Massnahmen – als Online-Report. Kein Abo. Lieferung innerhalb von 24 Stunden.",
+      `MentionBee KI-Sichtbarkeits-Audit mit konkretem Massnahmenplan. ${CLAIM_MEASUREMENTS} ${CLAIM_MEASURES} ${CLAIM_PRICE_LINE}.`,
     offers: [
       offerNode(pricing.priceChf, "CHF"),
       offerNode(pricing.priceEur, "EUR"),

@@ -1,13 +1,21 @@
 import Link from "next/link";
 
 import { ReportScoreExcerpt } from "@/components/marketing/ReportScoreExcerpt";
+import {
+  CLAIM_COMPETITORS,
+  CLAIM_MEASUREMENTS,
+  CLAIM_MEASURES,
+  CLAIM_METHOD,
+  CLAIM_PRICE_LINE,
+} from "@/lib/product-offer";
 
 const deliverables = [
-  "3–6 kaufnahe Fragen für dein Unternehmen und deinen Markt",
-  "ChatGPT, Claude, Gemini & Perplexity plus bis zu 3 Wettbewerber",
+  CLAIM_METHOD,
+  CLAIM_MEASUREMENTS,
+  CLAIM_COMPETITORS,
   "Über 100 Datenpunkt-Checks aus KI-Antworten, Wettbewerb, Website-, Trust- und Marktsignalen",
-  "10 priorisierte Massnahmen mit konkreten nächsten Schritten",
-  "Online-Report innerhalb von 24 Stunden",
+  CLAIM_MEASURES,
+  CLAIM_PRICE_LINE,
 ] as const;
 
 function Checkmark() {
