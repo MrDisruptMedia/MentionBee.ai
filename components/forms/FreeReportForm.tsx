@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { CheckCircle } from "lucide-react";
 
@@ -33,6 +33,9 @@ export function FreeReportForm() {
   const [focus, setFocus] = useState("");
   const [place, setPlace] = useState("");
   const [normalizedOffer, setNormalizedOffer] = useState<string | null>(null);
+  const [focusLoading, setFocusLoading] = useState(false);
+  const focusPollActive = useRef(false);
+  const pinSubmitActive = useRef(false);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -80,6 +83,8 @@ export function FreeReportForm() {
 
   async function handlePin(e: React.FormEvent) {
     e.preventDefault();
+    if (pinSubmitActive.current) return;
+    pinSubmitActive.current = true;
     setError("");
     setIsLoading(true);
     try {
@@ -96,24 +101,44 @@ export function FreeReportForm() {
       setStep("fokus");
       setFocus("");
       setSuggestions([]);
+      setFocusLoading(true);
+      focusPollActive.current = false;
       window.setTimeout(() => void loadFocus(), 300);
     } catch {
       setError("Netzwerkfehler. Bitte prüfe deine Verbindung und versuche es erneut.");
     } finally {
+      pinSubmitActive.current = false;
       setIsLoading(false);
     }
   }
 
   async function loadFocus() {
-    if (!reportId) return;
+    if (!reportId || focusPollActive.current) return;
+    focusPollActive.current = true;
     try {
       const res = await fetch(`${FREE_REPORT_FOCUS_API}?reportId=${encodeURIComponent(reportId)}`, { cache: "no-store" });
-      const data = (await res.json()) as { suggestions?: string[]; suggestedPlace?: string | null; ready?: boolean };
+      const data = (await res.json()) as {
+        suggestions?: string[];
+        suggestedPlace?: string | null;
+        ready?: boolean;
+        message?: string;
+      };
       if (Array.isArray(data.suggestions)) setSuggestions(data.suggestions.filter((item) => typeof item === "string"));
       if (typeof data.suggestedPlace === "string") setPlace(data.suggestedPlace);
-      if (!data.ready) window.setTimeout(() => void loadFocus(), 2000);
+      if (typeof data.message === "string" && data.message.trim()) setError(data.message);
+      if (!data.ready) {
+        window.setTimeout(() => {
+          focusPollActive.current = false;
+          void loadFocus();
+        }, 2000);
+        return;
+      }
+      setFocusLoading(false);
     } catch {
-      window.setTimeout(() => void loadFocus(), 2000);
+      window.setTimeout(() => {
+        focusPollActive.current = false;
+        void loadFocus();
+      }, 2000);
     }
   }
 
@@ -238,7 +263,21 @@ export function FreeReportForm() {
           <h2 className="mt-2 font-heading text-xl font-semibold text-mention-dark">
             Wofür sollen KIs dich empfehlen?
           </h2>
-          <form onSubmit={handleStart} className="mt-6 flex flex-col gap-4">
+          {focusLoading ? (
+            <p className="mt-6 text-sm text-mention-gray" role="status">
+              Wir lesen deine Website und bereiten Vorschläge vor. Das dauert einen Moment.
+            </p>
+          ) : null}
+          <form
+            onSubmit={(event) => {
+              if (focusLoading) {
+                event.preventDefault();
+                return;
+              }
+              void handleStart(event);
+            }}
+            className="mt-6 flex flex-col gap-4"
+          >
             {suggestions.length > 0 ? (
               <div className="flex flex-col gap-2">
                 {suggestions.map((suggestion) => {
@@ -307,10 +346,10 @@ export function FreeReportForm() {
             </div>
             <button
               type="submit"
-              disabled={isLoading || focus.trim().length < 2}
+              disabled={isLoading || focusLoading || focus.trim().length < 2}
               className="mt-2 w-full rounded-full bg-primary px-6 py-3 text-sm font-semibold text-gray-900 shadow-md transition-all duration-200 hover:scale-105 hover:shadow-md hover:bg-primary-dark disabled:pointer-events-none disabled:opacity-60"
             >
-              {isLoading ? "Check startet..." : "Check starten"}
+              {focusLoading ? "Vorschläge werden vorbereitet..." : isLoading ? "Check startet..." : "Check starten"}
             </button>
             {error ? (
               <p className="text-center text-sm font-medium text-red-600" role="alert">
